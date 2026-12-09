@@ -5,6 +5,13 @@
 
 * enable support for capmox ([6145c7d](https://github.com/sergelogvinov/proxmox-csi-plugin/commit/6145c7d91cfc47c131ac453e2a90a915e5694b2b))
 
+## [0.24.0](https://github.com/abexamir/proxmox-csi-plugin/compare/v0.23.0...v0.24.0) (2026-12-09)
+
+
+### Features
+
+* native ZFS copy-on-write VolumeSnapshots over delegated SSH ([67f00e6](https://github.com/abexamir/proxmox-csi-plugin/commit/67f00e6210b354a9389a659e09c971e14116f605))
+
 ## [0.23.0](https://github.com/sergelogvinov/proxmox-csi-plugin/compare/v0.22.1...v0.23.0) (2026-11-30)
 
 
