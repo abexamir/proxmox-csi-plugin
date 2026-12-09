@@ -18,6 +18,7 @@ package csi
 
 import (
 	"context"
+	"os"
 
 	"github.com/container-storage-interface/spec/lib/go/csi"
 	"github.com/golang/protobuf/ptypes/wrappers"
@@ -39,8 +40,13 @@ func NewIdentityService() *IdentityService {
 func (d *IdentityService) GetPluginInfo(context.Context, *csi.GetPluginInfoRequest) (*csi.GetPluginInfoResponse, error) {
 	klog.V(5).InfoS("GetPluginInfo: called")
 
+	name := DriverName
+	if v := os.Getenv("CSI_DRIVER_NAME"); v != "" {
+		name = v
+	}
+
 	return &csi.GetPluginInfoResponse{
-		Name:          DriverName,
+		Name:          name,
 		VendorVersion: DriverVersion,
 	}, nil
 }
